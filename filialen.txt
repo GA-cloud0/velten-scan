@@ -1,5 +1,3 @@
-# Eine Filiale pro Zeile, genau wie auf dem Transportschein.
-# Diese Liste wird verwendet, solange die Cloud keine Filialen liefert.
 Dresden1
 Dresden2
 Saarbrücken

@@ -869,6 +869,8 @@ function sync(voll) {
   }
   var ab = fertigNr;
   var params = !voll && cache.stand ? { stand:cache.stand } : {};
+
+  if (params.stand && !(Array.isArray(cache.filialen) && cache.filialen.length)) params.fl = 1;
   syncLauf = apiGet('sync', params).then(function (d) {
     if (!d.ok) throw new Error(d.error);
     if (d.sek !== undefined) syncSek = Number(d.sek) || 0;
@@ -1498,6 +1500,7 @@ function doBind(c) {
   pal.lids.push({ lid:l.lid, store:l.store, seq:l.seq, total:l.total, vid:l.vid, name:l.name, kartons:l.kartons });
   palRender();
   var liste = listenName(l.vid);
+
   if (storeKey(pal.selectedStore) !== storeKey(l.store))
     flash('warn', t('storeMismatch'), pal.selectedStore + ' / ' + l.store);
 
@@ -1846,6 +1849,7 @@ function doRecv(c) {
     recvScanStarted = true; recvWeekOpen = false; recvWeekRequest++;
     recvWeekRender();
   }
+
   if (c.kind === 'velten') {
     if (!emp || emp.art !== 'extraScan') empQrBatch = c.lids.length > 1;
     empQrRest = c.lids.slice(1);
@@ -2596,7 +2600,7 @@ function pairCode(value) {
 }
 $('cfgCode').oninput = function () { this.value = pairCode(this.value); };
 
-var BUILD = 'f0a17c29d4b6';
+var BUILD = '21cc5d54dcd2';
 var VERSION_TAKT = 600000, VERSION_FRIST = 900000;
 var versionUhr = 0, versionZiel = '', neuUhr = 0, versionZuletzt = 0;
 
