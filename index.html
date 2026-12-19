@@ -627,7 +627,7 @@ var LID_RE = /^T-\d{4}[A-Z]{1,2}-\d{3}$/;
 var UID_RE = /^U-\d{4}-\d{3}$/;
 function istUm(lid) { return UID_RE.test(String(lid || '')); }
 
-var FRISCH = '🥬';
+var FRISCH = '🟢';
 function kartonText(k) { return k ? ' · ' + k + ' ' + t('kartons') : ''; }
 
 function ssccCore(raw) {
@@ -2600,7 +2600,7 @@ function pairCode(value) {
 }
 $('cfgCode').oninput = function () { this.value = pairCode(this.value); };
 
-var BUILD = '21cc5d54dcd2';
+var BUILD = '67a8031abea7';
 var VERSION_TAKT = 600000, VERSION_FRIST = 900000;
 var versionUhr = 0, versionZiel = '', neuUhr = 0, versionZuletzt = 0;
 
